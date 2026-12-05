@@ -1,0 +1,107 @@
+# Community grounds kit — N3Logic STEM rules.
+# Implications QualiaDB can fire when a future addition is ingested.
+# Factors, not process recipes: no temperatures, catalysts, mix ratios, or chemistry.
+
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix log:   <http://www.w3.org/2000/10/swap/log#> .
+@prefix made:  <urn:qualia:made:> .
+@prefix civics: <https://civics.au/ns/grounds#> .
+@prefix kit:   <urn:qualia:design:community-grounds-kit:> .
+
+# --- Placement closures. ---
+
+{ ?a made:substrate "engineered_pad" } => { ?a made:placementRule "sit_slab_on_grade" } .
+{ ?a made:substrate "compacted_grade" } => { ?a made:placementRule "sit_skid_on_grade" } .
+{ ?a made:substrate "soil_footings" } => { ?a made:placementRule "footings_into_grade" } .
+{ ?a made:substrate "soil_rooted" } => { ?a made:placementRule "roots_below_grade_crown_above" } .
+{ ?a made:substrate "soil_bed" } => { ?a made:placementRule "bed_on_grade" } .
+{ ?a made:substrate "water_surface" } => { ?a made:placementRule "float_on_waterline" } .
+{ ?a made:waterRelation "above_grade" } => { ?a made:buoyancy "none" } .
+{ ?a made:waterRelation "afloat" } => { ?a made:buoyancy "displace" } .
+{ ?a made:collisionResponse "static_stop" } => { ?a made:onImpact "stop_actor" } .
+{ ?a made:collisionResponse "breakable" } => { ?a made:onImpact "fracture_if_impulse_exceeds_breakImpulseN" } .
+{ ?a made:collisionResponse "rooted_sway" } => { ?a made:onImpact "sway_then_stop" } .
+{ ?a made:collisionResponse "yield_then_stop" } => { ?a made:onImpact "push_then_stop" } .
+
+# Water surface and afloat must travel together.
+{ ?a made:substrate "water_surface" } => { ?a made:stemFactor kit:factorAfloatOnWater } .
+{ ?a made:substrate "water_surface" . ?a made:waterRelation "above_grade" } => { ?a made:stemViolation "afloat_required_on_water_surface" } .
+{ ?a made:waterRelation "afloat" . ?a made:substrate "engineered_pad" } => { ?a made:stemViolation "water_surface_required_when_afloat" } .
+{ ?a made:waterRelation "afloat" . ?a made:substrate "compacted_grade" } => { ?a made:stemViolation "water_surface_required_when_afloat" } .
+{ ?a made:waterRelation "afloat" . ?a made:substrate "soil_footings" } => { ?a made:stemViolation "water_surface_required_when_afloat" } .
+{ ?a made:waterRelation "afloat" . ?a made:substrate "soil_rooted" } => { ?a made:stemViolation "water_surface_required_when_afloat" } .
+{ ?a made:waterRelation "afloat" . ?a made:substrate "soil_bed" } => { ?a made:stemViolation "water_surface_required_when_afloat" } .
+
+# --- Skid rack: form-factor, bay module, end-wall couple. ---
+
+{ ?a made:mount "iso_skid" } => { ?a made:placementRule "sit_skid_on_grade_lift_out" } .
+{ ?a made:mount "iso_skid" } => { ?a made:deployMode "drop_in_lift_out" } .
+{ ?a made:mount "skid_bay" } => { ?a made:placementRule "seat_in_iso_skid_bay" } .
+{ ?a made:mount "skid_bay" } => { ?a made:stemFactor kit:factorBayFit } .
+{ ?a made:fitsFormFactor "iso_skid_20" } => { ?a made:seatsInFormFactor "iso_skid_20" } .
+{ ?a a made:IsoSkidFormFactor } => { ?a made:stemFactor kit:factorBayFit } .
+{ ?a a made:SkidBayModule } => { ?a made:stemFactor kit:factorBayFit } .
+{ ?a made:skidRole "composed_plant" } => { ?a a made:ComposedPlant } .
+{ ?a made:skidRole "composed_plant" } => { ?a made:stemFactor kit:factorBayFit } .
+{ ?a made:skidRole "bay_module" . ?a made:baySpan "3"^^xsd:integer } => { ?a made:stemViolation "bay_span_exceeds_two" } .
+{ ?a made:hasPort ?p . ?p a made:BayBus } => { ?a made:couplesNeighbourBay "true" } .
+{ ?a made:hasPort ?p . ?p a made:ThermalBus } => { ?a made:couplesThermal "true" } .
+
+# --- Thermal convention. Positive = export waste heat; negative = import heat. ---
+
+{ ?a made:thermalExportKw ?q } => { ?a made:thermalConvention "positive_export_waste_heat_negative_import" } .
+{ ?a made:thermalExportKw ?q } => { ?a made:stemFactor kit:factorThermalBus } .
+
+# --- QUDT price. Working-assumption until a D08 site quote. ---
+
+{ ?a a made:CostEstimate } => { ?a made:stemFactor kit:factorPriceQudt } .
+{ ?a made:priceStatus "working-assumption" } => { ?a made:notAPlaceUpgradeClaim "true" } .
+{ ?a a made:CivicsFacility } => { ?a civics:needsPlaceInformation "true" } .
+
+# --- Pathway closures. Completeness is a factor; not a recipe. ---
+
+{ ?a made:pathway "syn_diesel" } => { ?a made:feedsProduct "synthetic_diesel" } .
+{ ?a made:pathway "syn_diesel" } => { ?a made:stemFactor kit:factorSynDieselCompleteness } .
+{ ?a made:product "synthetic_diesel" } => { ?a made:fuelClass "synthetic_diesel" } .
+{ ?a made:product "crop_oil" } => { ?a made:feedsBlend "true" } .
+{ ?a made:product "blend_oil" } => { ?a made:requiresHydrogen "true" } .
+{ ?a made:product "hydrogen" } => { ?a made:suppliesHydrogen "true" } .
+{ ?a made:product "heat" . ?a made:pathway "syn_diesel" } => { ?a made:suppliesProcessHeat "true" } .
+{ ?a made:soilRole "phytoremediation" } => { ?a made:placementRule "bed_on_contaminated_grade" } .
+{ ?a made:soilRole "poor_soil_oil_crop" } => { ?a made:growsOn "poor_or_marginal_soil" } .
+
+{ ?a made:pathway "crop_materials" } => { ?a made:feedsProduct "construction_and_filament" } .
+{ ?a made:pathway "crop_materials" } => { ?a made:stemFactor kit:factorCropMaterialsOfftake } .
+{ ?a made:product "filament" } => { ?a made:outputsMaterial "3d_filament" } .
+{ ?a made:product "brick" } => { ?a made:outputsMaterial "construction_brick" } .
+{ ?a made:product "biochar" } => { ?a made:outputsAmendment "biochar" } .
+
+{ ?a made:pathway "fertility" } => { ?a made:feedsProduct "soil_amendment" } .
+{ ?a made:pathway "fertility" } => { ?a made:stemFactor kit:factorFertilityLoop } .
+{ ?a made:product "vermicast" } => { ?a made:outputsFertiliser "vermicast" } .
+{ ?a made:product "urea_fertiliser" } => { ?a made:outputsFertiliser "urea" } .
+
+{ ?a made:pathway "water_cycle" } => { ?a made:feedsProduct "living_water" } .
+{ ?a made:pathway "water_cycle" } => { ?a made:stemFactor kit:factorWaterCycle } .
+{ ?a a made:ReedBedWetland } => { ?a made:treatsGreywater "true" } .
+{ ?a a made:NaturalPool } => { ?a made:receivesTreatedWater "true" } .
+
+# Composed syn-diesel plant needs hydrogen, blend oil, and hydrotreat on the path.
+{ ?a made:skidRole "composed_plant" . ?a made:pathway "syn_diesel" . ?a made:product "synthetic_diesel" } => { ?a made:requiresHydrogen "true" } .
+{ ?a made:skidRole "composed_plant" . ?a made:pathway "syn_diesel" . ?a made:product "synthetic_diesel" } => { ?a made:requiresBlendOil "true" } .
+{ ?a made:skidRole "composed_plant" . ?a made:pathway "crop_materials" } => { ?a made:requiresCropResidue "true" } .
+
+# --- Mass and energy are STEM factors on every facility. ---
+
+{ ?a a made:CivicsFacility } => { ?a made:stemFactor kit:factorPlacementDeclared } .
+{ ?a a made:CivicsFacility } => { ?a made:stemFactor kit:factorMassEnergyDeclared } .
+{ ?a a made:CivicsFacility } => { ?a made:stemFactor kit:factorPriceQudt } .
+{ ?a made:feedstock ?f } => { ?a made:stemFactor kit:factorFeedstockProductDeclared } .
+{ ?a made:product ?p } => { ?a made:stemFactor kit:factorFeedstockProductDeclared } .
+
+# --- Place binding. Kit types stay made_world fiction until a Place record admits them. ---
+
+{ ?a a civics:Place } => { ?a made:stemFactor kit:factorPlaceBinding } .
+{ ?a a made:CivicsFacility . ?a civics:claimedOfPlace ?place } => { ?place a civics:Place } .

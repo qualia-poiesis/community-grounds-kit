@@ -1,0 +1,374 @@
+# Community grounds kit — SHACL STEM shapes.
+# Future additions typed as these classes are evaluated against the same
+# closed-world factors: placement, bay fit, thermal bus, pathway
+# feedstock/product, QUDT price, mass/energy, place binding.
+# CAD of plant, not process recipes (no temperatures, catalysts, mix ratios).
+
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+@prefix geo:   <http://www.opengis.net/ont/geosparql#> .
+@prefix made:  <urn:qualia:made:> .
+@prefix civics: <https://civics.au/ns/grounds#> .
+@prefix kit:   <urn:qualia:design:community-grounds-kit:> .
+
+# --- Core facility: every civics kit type declares geometry, placement, collision, energy, price. ---
+
+# Evaluable additions are made:Artefact embodiments (artefact.n3 design:rev1).
+# Kit catalog individuals (kit:ablution etc.) are type records and are not
+# the SHACL focus; they carry class and factor triples only.
+
+kit:CivicsFacilityShape a sh:NodeShape ;
+    sh:targetClass made:Artefact ;
+    sh:severity sh:Violation ;
+    sh:message "A civics kit addition must declare geometry, placement, collision, energy, and a QUDT cost estimate."@en ;
+    sh:property [
+        sh:path made:lengthM ;
+        sh:name "length (m)" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0.0
+    ] ;
+    sh:property [
+        sh:path made:widthM ;
+        sh:name "width (m)" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0.0
+    ] ;
+    sh:property [
+        sh:path made:heightM ;
+        sh:name "height (m)" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0.0
+    ] ;
+    sh:property [
+        sh:path made:curbMassKg ;
+        sh:name "curb mass (kg)" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0.0
+    ] ;
+    sh:property [
+        sh:path made:substrate ;
+        sh:name "substrate" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "engineered_pad" "compacted_grade" "soil_footings" "soil_rooted" "soil_bed" "water_surface" )
+    ] ;
+    sh:property [
+        sh:path made:waterRelation ;
+        sh:name "water relation" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "above_grade" "afloat" )
+    ] ;
+    sh:property [
+        sh:path made:collisionResponse ;
+        sh:name "collision response" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "static_stop" "breakable" "rooted_sway" "yield_then_stop" )
+    ] ;
+    sh:property [
+        sh:path made:breakImpulseN ;
+        sh:name "break impulse (N)" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0
+    ] ;
+    sh:property [
+        sh:path made:mount ;
+        sh:name "mount" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "fixed" "iso_skid" "skid_bay" )
+    ] ;
+    sh:property [
+        sh:path made:hasComponent ;
+        sh:name "authored components" ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path made:hasCostEstimate ;
+        sh:name "QUDT cost estimate" ;
+        sh:minCount 1 ;
+        sh:node kit:CostEstimateShape
+    ] ;
+    sh:property [
+        sh:path made:annualEnergyKWh ;
+        sh:name "annual energy (kWh); negative is generation" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] .
+
+kit:CostEstimateShape a sh:NodeShape ;
+    sh:targetClass made:CostEstimate ;
+    sh:severity sh:Violation ;
+    sh:message "Cost estimates use QUDT numericValue with unit:AUD, a price year, and a price status."@en ;
+    sh:property [
+        sh:path qudt:numericValue ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] ;
+    sh:property [
+        sh:path qudt:unit ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:hasValue unit:AUD
+    ] ;
+    sh:property [
+        sh:path made:priceYear ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path made:priceStatus ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "working-assumption" "site-quote" )
+    ] ;
+    sh:property [
+        sh:path made:priceBasis ;
+        sh:minCount 1
+    ] .
+
+# --- Energy assets couple on a bus. ---
+
+kit:EnergyAssetShape a sh:NodeShape ;
+    sh:targetClass made:EnergyAsset ;
+    sh:severity sh:Info ;
+    sh:message "Energy assets on the kit declare annual energy on their Artefact embodiment."@en ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1
+    ] .
+
+# --- ISO 20ft skid is the rack form-factor: six bays at 0.90 m. ---
+
+kit:IsoSkidFormFactorShape a sh:NodeShape ;
+    sh:targetClass made:IsoSkidFormFactor ;
+    sh:severity sh:Violation ;
+    sh:message "ISO skid form-factor is a 20ft rack: six bays, 0.90 m pitch, ISO length, drop-in mount."@en ;
+    sh:property [
+        sh:path made:bayCount ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:hasValue 6
+    ] ;
+    sh:property [
+        sh:path made:bayPitchM ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.85 ; sh:maxInclusive 0.95
+    ] ;
+    sh:property [
+        sh:path made:isoLength ;
+        sh:minCount 1 ;
+        sh:in ( "20ft" )
+    ] .
+
+kit:SkidBayModuleShape a sh:NodeShape ;
+    sh:targetClass made:SkidBayModule ;
+    sh:severity sh:Violation ;
+    sh:message "A bay module seats in one or two bays of iso_skid_20 and couples on the bay bus."@en ;
+    sh:property [
+        sh:path made:baySpan ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ; sh:maxInclusive 2
+    ] ;
+    sh:property [
+        sh:path made:fitsFormFactor ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "iso_skid_20" )
+    ] .
+
+kit:ComposedPlantShape a sh:NodeShape ;
+    sh:targetClass made:ComposedPlant ;
+    sh:severity sh:Violation ;
+    sh:message "A composed plant is an ISO skid with modules seated in bays."@en ;
+    sh:property [
+        sh:path made:skidRole ;
+        sh:minCount 1 ;
+        sh:hasValue "composed_plant"
+    ] ;
+    sh:property [
+        sh:path made:bayCount ;
+        sh:minCount 1 ;
+        sh:hasValue 6
+    ] .
+
+# --- Pathway trains: feedstock and product must be declared. No process parameters. ---
+
+kit:PathwayDeclaredShape a sh:NodeShape ;
+    sh:targetSubjectsOf made:pathway ;
+    sh:severity sh:Violation ;
+    sh:message "A pathway asset names one kit pathway and at least one product."@en ;
+    sh:property [
+        sh:path made:pathway ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "syn_diesel" "crop_materials" "fertility" "water_cycle" )
+    ] ;
+    sh:property [
+        sh:path made:product ;
+        sh:minCount 1
+    ] .
+
+kit:SynDieselTrainShape a sh:NodeShape ;
+    sh:targetClass made:SynDieselTrain ;
+    sh:severity sh:Violation ;
+    sh:message "Synthetic-diesel train modules declare pathway syn_diesel, a product, and bay fit. CAD of equipment, not a process recipe."@en ;
+    sh:property [
+        sh:path made:pathway ;
+        sh:hasValue "syn_diesel"
+    ] ;
+    sh:property [
+        sh:path made:product ;
+        sh:minCount 1 ;
+        sh:in ( "crop_oil" "blend_oil" "hydrogen" "heat" "synthetic_diesel" )
+    ] ;
+    sh:property [
+        sh:path made:baySpan ;
+        sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 2
+    ] .
+
+kit:OilCropStandShape a sh:NodeShape ;
+    sh:targetClass made:OilCropStand ;
+    sh:severity sh:Violation ;
+    sh:message "Oil-crop stands declare a taxon label, a soil role, pathway syn_diesel, and product crop_oil. Made-world fiction, not a biosphere encyclopedia record."@en ;
+    sh:property [
+        sh:path made:taxonLabel ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path made:soilRole ;
+        sh:minCount 1 ;
+        sh:in ( "poor_soil_oil_crop" "phytoremediation" )
+    ] ;
+    sh:property [
+        sh:path made:pathway ;
+        sh:hasValue "syn_diesel"
+    ] ;
+    sh:property [
+        sh:path made:product ;
+        sh:hasValue "crop_oil"
+    ] .
+
+kit:PhytoremediationBedShape a sh:NodeShape ;
+    sh:targetClass made:PhytoremediationBed ;
+    sh:severity sh:Violation ;
+    sh:message "Phytoremediation beds declare a taxon label and soilRole phytoremediation."@en ;
+    sh:property [
+        sh:path made:taxonLabel ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path made:soilRole ;
+        sh:hasValue "phytoremediation"
+    ] ;
+    sh:property [
+        sh:path made:pathway ;
+        sh:hasValue "syn_diesel"
+    ] .
+
+kit:CropMaterialsTrainShape a sh:NodeShape ;
+    sh:targetClass made:CropMaterialsTrain ;
+    sh:severity sh:Violation ;
+    sh:message "Crop-materials modules declare pathway crop_materials and a construction or filament product. CAD of equipment, not a mix or extrusion recipe."@en ;
+    sh:property [
+        sh:path made:pathway ;
+        sh:hasValue "crop_materials"
+    ] ;
+    sh:property [
+        sh:path made:product ;
+        sh:minCount 1 ;
+        sh:in ( "filament" "brick" "biochar" )
+    ] ;
+    sh:property [
+        sh:path made:feedstock ;
+        sh:minCount 1
+    ] .
+
+kit:FertilityTrainShape a sh:NodeShape ;
+    sh:targetClass made:FertilityTrain ;
+    sh:severity sh:Violation ;
+    sh:message "Fertility modules declare pathway fertility and a soil-amendment product. CAD of tanks, not a chemistry recipe."@en ;
+    sh:property [
+        sh:path made:pathway ;
+        sh:hasValue "fertility"
+    ] ;
+    sh:property [
+        sh:path made:product ;
+        sh:in ( "urea_fertiliser" "vermicast" )
+    ] ;
+    sh:property [
+        sh:path made:feedstock ;
+        sh:minCount 1
+    ] .
+
+kit:WormFarmShape a sh:NodeShape ;
+    sh:targetClass made:WormFarm ;
+    sh:property [
+        sh:path made:pathway ; sh:hasValue "fertility"
+    ] ;
+    sh:property [
+        sh:path made:product ; sh:hasValue "vermicast"
+    ] ;
+    sh:property [
+        sh:path made:feedstock ; sh:minCount 1
+    ] .
+
+kit:ReedBedWetlandShape a sh:NodeShape ;
+    sh:targetClass made:ReedBedWetland ;
+    sh:property [
+        sh:path made:pathway ; sh:hasValue "water_cycle"
+    ] ;
+    sh:property [
+        sh:path made:feedstock ; sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path made:product ; sh:minCount 1
+    ] .
+
+kit:NaturalPoolShape a sh:NodeShape ;
+    sh:targetClass made:NaturalPool ;
+    sh:property [
+        sh:path made:pathway ; sh:hasValue "water_cycle"
+    ] ;
+    sh:property [
+        sh:path made:product ; sh:minCount 1
+    ] .
+
+# --- Thermal bus: anyone declaring thermalExportKw is on the coupling convention. ---
+
+kit:ThermalCoupledShape a sh:NodeShape ;
+    sh:targetSubjectsOf made:thermalExportKw ;
+    sh:severity sh:Violation ;
+    sh:message "thermalExportKw is decimal (positive export waste heat, negative import heat) and the asset has a thermal or bay port."@en ;
+    sh:property [
+        sh:path made:thermalExportKw ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] .
+
+# --- Place binding: a named town upgrade is not claimed from kit fiction alone. ---
+
+kit:PlaceBindingShape a sh:NodeShape ;
+    sh:targetClass civics:Place ;
+    sh:severity sh:Violation ;
+    sh:message "A named Place upgrade requires WGS84 geometry, an ASGS edition, and steward consent before kit types are claimed of that place."@en ;
+    sh:property [
+        sh:path geo:hasGeometry ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path civics:asgsEdition ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path civics:stewardConsent ;
+        sh:minCount 1
+    ] .
