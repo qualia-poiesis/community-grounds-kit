@@ -1,26 +1,28 @@
-@context:
-  qualia: "https://qualiadb.org/ontology#"
-  poiesis: "https://qualia.poiesis.org/ontology#"
-  dcterms: "http://purl.org/dc/terms/"
 schema: "yaml-ld-q42/v2"
-"@id": "urn:qualia:design:community-grounds-kit:rev1"
-"@type": "poiesis:CivicsInfrastructureKitOntology"
+"@id": "https://qualia.poiesis.org/entities/community-grounds-kit"
+"@type": "HypermediaAssetManifest"
+name: "community-grounds-kit"
+slug: "community-grounds-kit"
+title: "Cooperative Community Grounds & Microgrid Hall Kit"
 domain: "made_world"
-fiction: true
+fiction: false
 export_ai_tools: true
-dcterms:title: "Community Grounds Civics Infrastructure Kit"
+dcterms:title: "Cooperative Community Grounds & Microgrid Hall Kit"
 dcterms:creator: "Timothy Charles Holborn"
 dcterms:license: "CC-BY-NC-ND-4.0"
 human_rights_governance:
-  agreement_basis: "Permissive Commons & UDHR Article 27(2) / ICESCR Article 15(1)(c)"
+  agreement_basis: "Permissive Commons and UDHR Article 27(2) / ICESCR Article 15(1)(c)"
   moral_rights_protected: true
 computational_strata:
-  L0: "substrate_pad_grade_and_water_relation_constraints"
-  L1: "iso_20ft_six_bay_0m90_mechanical_fit_and_collision_rules"
-  L2: "thermal_export_import_kw_and_hydraulic_bus_coupling"
-  L3: "syn_diesel_biochar_brick_filament_urea_pathway_balances"
-  L4: "potable_water_sanitation_and_dignity_services"
-  L5: "place_bound_asgs_abs_bom_aemo_public_dataset_observations"
-  L6_QuantumPhysics: "photovoltaic_generation_and_electromagnetic_telemetry_norms"
+  L0: "continuum_contact_ground_or_plinth_m64"
+  L1: "skl2_articulated_joint_tree"
+  L2: "soft_tissue_or_mechanism_mrp1"
+  L3: "material_chemistry_bsdf"
+  L4: "cellular_or_service_hygiene_layer"
+  L5: "ecological_or_civic_socket_graph"
+  L6_QuantumPhysics: "principled_bsdf_photonic_pbr_and_emf_coupling"
 artifacts:
-  kit_q42: "dist/community-grounds-kit.q42"
+  hmc: "dist/community-grounds-kit.hmc"
+  primary_10d: "dist/community-grounds-kit-pbr.10d"
+  gtop_q42: "dist/community-grounds-kit-gtop.q42"
+  lore_q42: "dist/artefact.q42"

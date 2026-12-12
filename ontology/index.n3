@@ -1,0 +1,9 @@
+@prefix poiesis: <https://qualia.poiesis.org/ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ocs: <https://webizen.au/ontology/ocs#> .
+
+<https://qualia.poiesis.org/entities/community-grounds-kit> a poiesis:MadeWorldArtefact ;
+    dct:title "Cooperative Community Grounds & Microgrid Hall Kit" ;
+    ocs:epistemicClass "Empirical" ;
+    poiesis:hasPlantingSocket <https://qualia.poiesis.org/entities/community-grounds-kit#socket-planting-aref> ;
+    poiesis:hasStockingSocket <https://qualia.poiesis.org/entities/community-grounds-kit#socket-stocking-aref> .

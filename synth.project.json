@@ -1,0 +1,11 @@
+{
+  "schema": "synth.project/v2",
+  "name": "community-grounds-kit",
+  "domain": "made_world",
+  "work_packet": "CIVICS-GROUNDS-V2",
+  "entity_iri": "https://qualia.poiesis.org/entities/community-grounds-kit",
+  "entry_source": "source/community-grounds-kit.vibe",
+  "actuation_source": "source/actuation.vibe",
+  "manifest": "manifest.q42.yaml",
+  "license": "CC-BY-NC-ND-4.0"
+}
