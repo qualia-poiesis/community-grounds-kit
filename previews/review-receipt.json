@@ -61,7 +61,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 47104,
-    "path": "\\\\?\\C:\\github\\poiesis\\community-grounds-kit\\dist\\community-grounds-kit.10d",
+    "path": "\\/?/<workspace>/poiesis/community-grounds-kit/dist/community-grounds-kit.10d",
     "sha256": "07e72ede91abbc12c8c8ff1ed1fbd033d82883ba8313ecef1f60244cf401bdf8"
   },
   "textures": {

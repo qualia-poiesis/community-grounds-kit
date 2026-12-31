@@ -1,0 +1,27 @@
+{
+  "schema": "qualia.open-master-archive/v1",
+  "slug": "community-grounds-kit",
+  "org": "poiesis",
+  "art_approval": "PENDING_HUMAN_REVIEW",
+  "master_10d": "dist/derivatives/community-grounds-kit-film-h5.10d",
+  "game_slim_10d": "dist/derivatives/community-grounds-kit-game-h4-slim.10d",
+  "cartoon_10d": "dist/derivatives/community-grounds-kit-cartoon.10d",
+  "resolution": 1024,
+  "ktx2_keys": [
+    "textures/ktx2/3798e1fc3c15e222870757bc3f5b6074213a99b6fe62834144649803ea4473f4/rgba8.ktx2",
+    "textures/ktx2/76aefa5adf9f708cc9f75fdf3bc1e14370d3350e263d343e1c89c5c19d84989b/rgba8.ktx2",
+    "textures/ktx2/5cc3df41f54c5b2f7efe5fef5f72d180dc3819218b9a7c697bf4ab713b5c961a/rgba8.ktx2",
+    "textures/ktx2/0808eb3cc95907f74f1a6bf394637a1a889eacd8f04e6b80ff751964333e82c7/rgba8.ktx2",
+    "textures/ktx2/d21b4fc6bef916e1dd22ba65ba66f2b0d3c9a185ca2a6fc9e84af754ee917853/rgba8.ktx2",
+    "textures/ktx2/94f3b8067de2b7fea2b50faba5af467dd5cb3cf40c8c8babc3c63c643ed038a5/rgba8.ktx2"
+  ],
+  "qar_backup_dir": "urn:qar-backup:sota11/community-grounds-kit",
+  "png_textures": [
+    "dist/textures/3798e1fc3c15e222870757bc3f5b6074213a99b6fe62834144649803ea4473f4.png",
+    "dist/textures/76aefa5adf9f708cc9f75fdf3bc1e14370d3350e263d343e1c89c5c19d84989b.png",
+    "dist/textures/5cc3df41f54c5b2f7efe5fef5f72d180dc3819218b9a7c697bf4ab713b5c961a.png",
+    "dist/textures/0808eb3cc95907f74f1a6bf394637a1a889eacd8f04e6b80ff751964333e82c7.png",
+    "dist/textures/d21b4fc6bef916e1dd22ba65ba66f2b0d3c9a185ca2a6fc9e84af754ee917853.png",
+    "dist/textures/94f3b8067de2b7fea2b50faba5af467dd5cb3cf40c8c8babc3c63c643ed038a5.png"
+  ]
+}

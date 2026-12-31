@@ -1,9 +1,10 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix poiesis: <https://qualia.poiesis.org/ontology#> .
+@prefix poiesis: <https://ns.civics.au/poiesis/ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://qualia.poiesis.org/entities/community-grounds-kit#ArtefactShape> a sh:NodeShape ;
-    sh:targetNode <https://qualia.poiesis.org/entities/community-grounds-kit> ;
-    sh:property [ sh:path poiesis:hasPlantingSocket ; sh:minCount 1 ] ;
-    sh:property [ sh:path poiesis:hasStockingSocket ; sh:minCount 1 ] ;
-    sh:property [ sh:path poiesis:curbMassKg ; sh:minCount 1 ; sh:datatype xsd:decimal ] .
+<https://ns.civics.au/poiesis/entities/community-grounds-kit#CivicLandmarkShape> a sh:NodeShape ;
+    sh:targetNode <https://ns.civics.au/poiesis/entities/community-grounds-kit> ;
+    sh:property [ sh:path poiesis:widthM ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path poiesis:heightM ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path poiesis:minYM ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path poiesis:modularMultiMaterial ; sh:minCount 1 ] .

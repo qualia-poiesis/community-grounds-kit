@@ -1,38 +1,81 @@
-schema: "yaml-ld-q42/v2"
-"@id": "https://qualia.poiesis.org/entities/community-grounds-kit"
-"@type": "HypermediaAssetManifest"
-name: "community-grounds-kit"
-slug: "community-grounds-kit"
-title: "Cooperative Community Grounds & Microgrid Hall Kit"
-domain: "made_world"
+'@context':
+  '@vocab': https://ns.civics.au/qualiadb/core#
+  qdb: https://ns.civics.au/qualiadb/core#
+  poiesis: https://ns.civics.au/poiesis/ontology#
+  dcterms: http://purl.org/dc/terms/
+schema: yaml-ld-q42/v2
+'@id': https://ns.civics.au/poiesis/entities/community-grounds-kit
+'@type': HypermediaAssetManifest
+name: community-grounds-kit
+slug: community-grounds-kit
+title: Cooperative Community Grounds & Microgrid Hall Kit
+domain: made_world
 fiction: false
 export_ai_tools: true
-dcterms:title: "Cooperative Community Grounds & Microgrid Hall Kit"
-dcterms:creator: "Timothy Charles Holborn"
-dcterms:license: "CC-BY-NC-ND-4.0"
+dcterms:title: Cooperative Community Grounds & Microgrid Hall Kit
+dcterms:creator: Timothy Charles Holborn
+dcterms:license: CC-BY-NC-ND-4.0
 human_rights_governance:
-  agreement_basis: "Permissive Commons and UDHR Article 27(2) / ICESCR Article 15(1)(c)"
+  agreement_basis: Permissive Commons and UDHR Article 27(2) / ICESCR Article 15(1)(c)
   moral_rights_protected: true
+  human_agency_custody: natural_person_author_stewardship
+multi_scale_layers:
+- L0Continuum
+- L1RigidArticulatedPgaXpbd
+- L2SoftBodyFluid
+- L3MolecularChemical
+- L4CellularBiological
+- L5EcologicalGeomorphic
+- L6QuantumPhysics
 computational_strata:
-  L0: "continuum_contact_ground_or_plinth_m64"
-  L1: "skl2_articulated_joint_tree"
-  L2: "soft_tissue_or_mechanism_mrp1"
-  L3: "material_chemistry_bsdf"
-  L4: "cellular_or_service_hygiene_layer"
-  L5: "ecological_or_civic_socket_graph"
-  L6_QuantumPhysics: "principled_bsdf_photonic_pbr_and_emf_coupling"
+  L0: architectural_foundation_plinth_and_site_continuum_m64
+  L1: static_rigid_modular_civic_architecture_zero_skl2
+  L2: passive_solar_thermal_mass_and_rainwater_dynamics
+  L3: sandstone_bluestone_timber_glazing_and_alloy_bsdf
+  L4: accessible_public_commons_and_daylighting_hygiene
+  L5: civic_versus_civics_stewardship_and_aref_socket_graph
+  L6_QuantumPhysics: principled_bsdf_architectural_glazing_and_photonic_pbr
 artifacts:
-  hmc: "dist/community-grounds-kit.hmc"
-  primary_10d: "dist/community-grounds-kit-pbr.10d"
-  gtop_q42: "dist/community-grounds-kit-gtop.q42"
-  lore_q42: "dist/artefact.q42"
+  hmc: dist/community-grounds-kit.hmc
+  primary_10d: dist/community-grounds-kit-pbr.10d
+  base_10d: dist/community-grounds-kit.10d
+  lods:
+  - dist/lods/lod0.10d
+  - dist/lods/lod1.10d
+  - dist/lods/lod2.10d
+  derivatives:
+  - dist/derivatives/community-grounds-kit-film.10d
+  - dist/derivatives/community-grounds-kit-game.10d
+  - dist/derivatives/community-grounds-kit-cartoon.10d
+  index_q42: dist/index.q42
+  artefact_q42: dist/artefact.q42
+  actuation_vibe: source/actuation.vibe
+  actuation_vbc: dist/actuation.vbc
+  custodianship_n3: source/custodianship.n3
 odrl_policy:
-  policy_id: "PC-PAYDOWN-1.0"
+  policy_id: PC-PAYDOWN-1.0
   attribution_required: true
   free_for_natural_persons: true
   perpetual_fees_prohibited: true
-  author_attribution: "Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)"
-maturity_tier: "M0"
-provenance:
-  was_derived_from: "urn:sha256:ae6e21cd8f358349f79ce5b2d1b4fe4d1afaba80d34fe64101080a4bbba35692"
-  pre_upgrade_sha256: "ae6e21cd8f358349f79ce5b2d1b4fe4d1afaba80d34fe64101080a4bbba35692"
+  author_attribution: Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)
+maturity_tier: M1
+human_review_status: PENDING_HUMAN_REVIEW
+art_approval: PENDING_HUMAN_REVIEW
+spatial_boundaries:
+  aabb_min_m:
+  - -4.95
+  - 0.0
+  - -3.68
+  aabb_max_m:
+  - 6.27
+  - 4.7
+  - 4.42
+  coordinate_frame: right_handed_y_up_meters
+geometry_metrics:
+  lod0_vertices: 2615
+  lod0_triangles: 1592
+  width_m: 11.22
+  height_m: 4.7
+  length_m: 8.1
+  has_skl2_rig: false
+  spurious_skeletal_section: false

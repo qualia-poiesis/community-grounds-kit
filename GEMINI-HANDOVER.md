@@ -1,11 +1,11 @@
 # Community grounds kit — handover brief for Gemini
 
 **Date:** 2026-12-03
-**Authoring agent:** Grok (this machine), contracted civics work in `C:\github\poiesis`
+**Authoring agent:** Grok (this machine), contracted civics work in `<workspace>/poiesis`
 **Current kit seal:** `community-grounds-kit-20261203-i.q42`
 **SHA-256:** `79ffab9a3eb0168b79365513d68236e80cae0229247d4f0b1cfcf348cce15ca2`
 **Quins:** 1671 (kit bundle); daemon graph ~4067 after sample artefact ingest
-**Copy:** `C:\github\poiesis\community-grounds-kit\dist\community-grounds-kit.q42`
+**Copy:** `<workspace>/poiesis\community-grounds-kit\dist\community-grounds-kit.q42`
 
 This brief is so Gemini can incorporate the work, or issue further instructions, without redoing CAD, without inventing process recipes, and without collapsing **civics** (people’s activities) into **civic** (government-owned buildings).
 
@@ -57,16 +57,16 @@ Do **not** redo existing embodiments: community hall, commons workshop, bay-scal
 
 ## 3. What is on disk now (50 slugs)
 
-All under `C:\github\poiesis\<slug>\` with `source/*.vibe`, `source/actuation.vibe`, `ontology/artefact.n3`, `ontology/shapes.shacl.ttl`, `dist/*.10d`, `dist/artefact.q42`, previews.
+All under `<workspace>/poiesis\<slug>\` with `source/*.vibe`, `source/actuation.vibe`, `ontology/artefact.n3`, `ontology/shapes.shacl.ttl`, `dist/*.10d`, `dist/artefact.q42`, previews.
 
 LOGIC, N3, XPBD, actuation, and SHACL emit from:
 
-- `C:\github\poiesis\_civics_asset_logic.py`
-- `C:\github\poiesis\_community_grounds_emit.py` (24 grounds)
-- `C:\github\poiesis\_skid_modules_emit.py` (8 ISO-skid)
-- `C:\github\poiesis\_syn_diesel_emit.py` (10 syn-diesel)
-- `C:\github\poiesis\_ecosystem_loop_emit.py` (8 ecosystem-loop)
-- `C:\github\poiesis\_grounds_ontology_emit.py` (ontology-only regen; does not touch CAD vibes)
+- `<workspace>/poiesis\_civics_asset_logic.py`
+- `<workspace>/poiesis\_community_grounds_emit.py` (24 grounds)
+- `<workspace>/poiesis\_skid_modules_emit.py` (8 ISO-skid)
+- `<workspace>/poiesis\_syn_diesel_emit.py` (10 syn-diesel)
+- `<workspace>/poiesis\_ecosystem_loop_emit.py` (8 ecosystem-loop)
+- `<workspace>/poiesis\_grounds_ontology_emit.py` (ontology-only regen; does not touch CAD vibes)
 
 Kit ontology:
 

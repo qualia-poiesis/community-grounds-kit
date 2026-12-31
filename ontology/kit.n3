@@ -1,3 +1,4 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 # Community grounds civics kit — types, time viewports, public datasets, place binding.
 # Civics: activities of the people. Government does not own the people, fund every cost,
 # or stand as the sole beneficiary. Australian public servants work for the public;
@@ -32,38 +33,38 @@ kit:rev1 a dcat:Dataset , made:CivicsKit ;
     q42:embodimentFormat "holographic-10d-v2" ;
     civics:concessionFloorAudPerNight "15"^^xsd:decimal .
 
-civics:CivicAsset a owl:Class ;
+civics:CivicAsset a rdfs:Class ;
     rdfs:label "Civic asset"@en ;
     rdfs:comment "A government building or other government-owned asset."@en .
 
 # --- STEM vocabulary. Future additions are evaluated against these classes,
 # properties, SHACL shapes (shapes.shacl.ttl) and N3Logic rules (rules.n3). ---
 
-made:CivicsKit a owl:Class ;
+made:CivicsKit a rdfs:Class ;
     rdfs:label "Civics kit"@en .
 
-made:CivicsFacility a owl:Class ;
+made:CivicsFacility a rdfs:Class ;
     rdfs:label "Civics facility"@en ;
     rdfs:comment "A people's-activities infrastructure type. Evaluable as a made:Artefact embodiment against kit:CivicsFacilityShape."@en .
 
-made:Artefact a owl:Class ;
+made:Artefact a rdfs:Class ;
     rdfs:label "Artefact embodiment"@en ;
     rdfs:comment "Sealed design:rev1. SHACL STEM shapes target this class so third-party additions can be checked."@en .
 
-made:EnergyAsset a owl:Class ;
+made:EnergyAsset a rdfs:Class ;
     rdfs:subClassOf made:CivicsFacility ;
     rdfs:label "Energy asset"@en .
 
-made:CostEstimate a owl:Class ;
+made:CostEstimate a rdfs:Class ;
     rdfs:label "Cost estimate"@en ;
     rdfs:comment "QUDT numericValue with unit:AUD. working-assumption until a D08 site quote."@en .
 
-made:ComposedPlant a owl:Class ;
+made:ComposedPlant a rdfs:Class ;
     rdfs:subClassOf made:IsoSkidFormFactor ;
     rdfs:label "Composed plant"@en ;
     rdfs:comment "An ISO skid with bay modules seated. Pathway product is declared when the plant is a train."@en .
 
-made:StemFactor a owl:Class ;
+made:StemFactor a rdfs:Class ;
     rdfs:label "STEM evaluation factor"@en ;
     rdfs:comment "A semantic factor QualiaDB uses to evaluate a future addition. Not a moral rule and not a process recipe."@en .
 
@@ -129,16 +130,16 @@ kit:rev1 owl:imports kit:shapes , kit:rules ;
 kit:shapes a owl:Ontology ;
     rdfs:label "Community grounds STEM SHACL"@en ;
     rdfs:seeAlso <ontology/shapes.shacl.ttl> ;
-    owl:sameAs <urn:qualia:design:community-grounds-kit:shapes> .
+    skos:exactMatch <urn:qualia:design:community-grounds-kit:shapes> .
 
 kit:rules a owl:Ontology ;
     rdfs:label "Community grounds STEM N3Logic"@en ;
     rdfs:seeAlso <ontology/rules.n3> ;
-    owl:sameAs <urn:qualia:design:community-grounds-kit:rules> .
+    skos:exactMatch <urn:qualia:design:community-grounds-kit:rules> .
 
 # --- Time viewport layers. Assets stream; the host changes the admitted set with viewport time. ---
 
-civics:TimeViewport a owl:Class ;
+civics:TimeViewport a rdfs:Class ;
     rdfs:label "Time viewport"@en ;
     rdfs:comment "Visitor perspective over a place at a chosen epoch. Stream matching .10d / .m64 / graph observations; do not compile every epoch into wasm."@en .
 
@@ -169,7 +170,7 @@ civics:epochNearFuture a civics:TimeViewport ;
 
 # --- Place binding. Types exist now; real-world upgrades wait on place information. ---
 
-civics:Place a owl:Class ;
+civics:Place a rdfs:Class ;
     rdfs:label "Real place"@en ;
     rdfs:comment "A named showground, recreation reserve, or town-edge commons. Required before a hypothetical upgrade is claimed of that place: WGS84 origin, ASGS edition, existing footprints, interval energy, hazards, and steward consent."@en .
 
@@ -178,84 +179,84 @@ civics:needsPlaceInformation a owl:DatatypeProperty ;
 
 # --- Existing poiesis embodiments (do not redo). ---
 
-kit:existingCommunityHall owl:sameAs <did:q42:design:community_civic_hall> ;
+kit:existingCommunityHall skos:exactMatch <did:q42:design:community_civic_hall> ;
     rdfs:label "Community hall pavilion (existing)"@en ;
     rdfs:comment "Existing production slug and DID contain the token civic. The hall is a civics activity space for people. It is not a government civic building. Do not infer class from the historical DID spelling."@en ;
     civics:kitStatus "existing" ;
     civics:typicalEpoch civics:epochPresent , civics:epochNearFuture .
 
-kit:existingWorkshop owl:sameAs <did:q42:design:commons_rig_workshop> ;
+kit:existingWorkshop skos:exactMatch <did:q42:design:commons_rig_workshop> ;
     rdfs:label "Commons workshop (existing)"@en ;
     civics:kitStatus "existing" .
 
-kit:existingSmallSolarBattery owl:sameAs <did:q42:design:offgrid_solar_battery_station> ;
+kit:existingSmallSolarBattery skos:exactMatch <did:q42:design:offgrid_solar_battery_station> ;
     rdfs:label "Bay-scale solar and battery rack (existing)"@en ;
     rdfs:comment "Keep for a single bay or charging bollard. Town-scale generation, storage and switchgear are separate types."@en ;
     civics:kitStatus "existing" ;
     civics:scale "bay" .
 
-kit:existingGrowingStation owl:sameAs <did:q42:design:community_grounds_growing_station> ;
+kit:existingGrowingStation skos:exactMatch <did:q42:design:community_grounds_growing_station> ;
     civics:kitStatus "existing" .
 
-kit:existingMeshMast owl:sameAs <did:q42:design:community_mesh_comms_mast> ;
+kit:existingMeshMast skos:exactMatch <did:q42:design:community_mesh_comms_mast> ;
     civics:kitStatus "existing" .
 
-kit:existingMarketStall owl:sameAs <did:q42:design:farmers_market_harvest_stall> ;
+kit:existingMarketStall skos:exactMatch <did:q42:design:farmers_market_harvest_stall> ;
     civics:kitStatus "existing" .
 
-kit:existingPicnicShelter owl:sameAs <did:q42:design:cotter_picnic_shelter> ;
+kit:existingPicnicShelter skos:exactMatch <did:q42:design:cotter_picnic_shelter> ;
     civics:kitStatus "existing" .
 
-kit:existingWindpump owl:sameAs <did:q42:design:windpump_water_tank_tower> ;
+kit:existingWindpump skos:exactMatch <did:q42:design:windpump_water_tank_tower> ;
     civics:kitStatus "existing" ;
     civics:typicalEpoch civics:epochPastoral , civics:epochRecent , civics:epochPresent .
 
-kit:existingTimberBarn owl:sameAs <did:q42:design:timber_storage_barn> ;
+kit:existingTimberBarn skos:exactMatch <did:q42:design:timber_storage_barn> ;
     civics:kitStatus "existing" .
 
 # --- Dignity and agency (new). Survival to 'what am I going to do today'. ---
 
 kit:ablution a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:community_ablution_block> ;
+    skos:exactMatch <did:q42:design:community_ablution_block> ;
     rdfs:label "Hot-shower ablution block"@en ;
     civics:purpose "Dignity: private hot showers, accessible stall, solar thermal. A person should not have to live without washing."@en ;
     civics:typicalEpoch civics:epochNearFuture ;
     civics:kitStatus "authoring" .
 
 kit:laundry a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:community_laundry_block> ;
+    skos:exactMatch <did:q42:design:community_laundry_block> ;
     rdfs:label "Laundry block"@en ;
     civics:typicalEpoch civics:epochNearFuture ;
     civics:kitStatus "authoring" .
 
 kit:noticeboard a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:community_noticeboard> ;
+    skos:exactMatch <did:q42:design:community_noticeboard> ;
     rdfs:label "Jobs and skills noticeboard"@en ;
     civics:purpose "Work, specialists sought, care offers — civics activity, not a government jobs portal."@en ;
     civics:typicalEpoch civics:epochPresent , civics:epochNearFuture ;
     civics:kitStatus "authoring" .
 
 kit:poweredBay a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:community_powered_site_bay> ;
+    skos:exactMatch <did:q42:design:community_powered_site_bay> ;
     rdfs:label "Powered site bay"@en ;
     civics:typicalEpoch civics:epochNearFuture ;
     civics:kitStatus "authoring" .
 
 kit:solarShade a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:community_solar_shade_canopy> ;
+    skos:exactMatch <did:q42:design:community_solar_shade_canopy> ;
     rdfs:label "Solar shade canopy"@en ;
     civics:typicalEpoch civics:epochNearFuture ;
     civics:kitStatus "authoring" .
 
 kit:kitchen a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:community_kitchen_block> ;
+    skos:exactMatch <did:q42:design:community_kitchen_block> ;
     rdfs:label "Shared kitchen and meals pavilion"@en ;
     civics:purpose "Meals, tea, a table to plan the day. Complements hall and picnic shelter."@en ;
     civics:typicalEpoch civics:epochNearFuture ;
     civics:kitStatus "authoring" .
 
 kit:potableStandpipe a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:community_potable_standpipe> ;
+    skos:exactMatch <did:q42:design:community_potable_standpipe> ;
     rdfs:label "Potable water standpipe"@en ;
     civics:typicalEpoch civics:epochNearFuture ;
     civics:kitStatus "authoring" .
@@ -263,7 +264,7 @@ kit:potableStandpipe a made:CivicsFacility ;
 # --- Town-scale energy: production, storage, microgrid. Cost and resilience. ---
 
 kit:pvFarmRow a made:CivicsFacility , made:EnergyAsset ;
-    owl:sameAs <did:q42:design:community_pv_farm_row> ;
+    skos:exactMatch <did:q42:design:community_pv_farm_row> ;
     rdfs:label "Town-scale photovoltaic farm row"@en ;
     rdfs:comment "Instanceable ground-mount row for commercial-scale generation on a ground, club roof-lease equivalent, or town-edge paddock. Distinct from the bay-scale offgrid rack."@en ;
     civics:scale "town" ;
@@ -272,7 +273,7 @@ kit:pvFarmRow a made:CivicsFacility , made:EnergyAsset ;
     civics:kitStatus "authoring" .
 
 kit:communityBattery a made:CivicsFacility , made:EnergyAsset ;
-    owl:sameAs <did:q42:design:community_battery_bank> ;
+    skos:exactMatch <did:q42:design:community_battery_bank> ;
     rdfs:label "Community battery bank"@en ;
     rdfs:comment "Town-scale storage for evening loads, sports lighting, and islanded operation. Distinct from the three-cabinet bay rack."@en ;
     civics:scale "town" ;
@@ -281,7 +282,7 @@ kit:communityBattery a made:CivicsFacility , made:EnergyAsset ;
     civics:kitStatus "authoring" .
 
 kit:microgridSwitchgear a made:CivicsFacility , made:EnergyAsset ;
-    owl:sameAs <did:q42:design:community_microgrid_switchgear> ;
+    skos:exactMatch <did:q42:design:community_microgrid_switchgear> ;
     rdfs:label "Microgrid switchgear and metering kiosk"@en ;
     rdfs:comment "Islanding, interconnect, and interval metering. Does not by itself authorise retailing or disconnection."@en ;
     civics:scale "town" ;
@@ -289,14 +290,14 @@ kit:microgridSwitchgear a made:CivicsFacility , made:EnergyAsset ;
     civics:kitStatus "authoring" .
 
 kit:sportsLighting a made:CivicsFacility , made:EnergyAsset ;
-    owl:sameAs <did:q42:design:community_sports_lighting_pole> ;
+    skos:exactMatch <did:q42:design:community_sports_lighting_pole> ;
     rdfs:label "Sports lighting pole"@en ;
     civics:purpose "Evening club sport as flexible demand against stored solar; existing grounds already have this class of load."@en ;
     civics:typicalEpoch civics:epochRecent , civics:epochPresent , civics:epochNearFuture ;
     civics:kitStatus "authoring" .
 
 kit:dieselGenset a made:CivicsFacility , made:EnergyAsset ;
-    owl:sameAs <did:q42:design:showground_diesel_genset> ;
+    skos:exactMatch <did:q42:design:showground_diesel_genset> ;
     rdfs:label "Showground diesel genset (baseline)"@en ;
     rdfs:comment "Recent and present backup. Near-future viewports retire it behind the microgrid rather than deleting the place's history."@en ;
     civics:typicalEpoch civics:epochRecent , civics:epochPresent ;
@@ -305,7 +306,7 @@ kit:dieselGenset a made:CivicsFacility , made:EnergyAsset ;
 # --- Digital and work. ---
 
 kit:databox a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:community_edge_databox> ;
+    skos:exactMatch <did:q42:design:community_edge_databox> ;
     rdfs:label "Edge databox kiosk"@en ;
     civics:purpose "Local Solid-compatible store, mesh uplink, and offline-first tools. People keep their own pods."@en ;
     civics:typicalEpoch civics:epochNearFuture ;
@@ -314,59 +315,59 @@ kit:databox a made:CivicsFacility ;
 # --- Pastoral time layer. ---
 
 kit:stockyardRail a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:pastoral_stockyard_rail> ;
+    skos:exactMatch <did:q42:design:pastoral_stockyard_rail> ;
     rdfs:label "Pastoral stockyard rail"@en ;
     civics:typicalEpoch civics:epochPastoral ;
     civics:kitStatus "authoring" .
 
 kit:fruitTree a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:orchard_fruit_tree> ;
+    skos:exactMatch <did:q42:design:orchard_fruit_tree> ;
     rdfs:label "Orchard fruit tree"@en ;
     civics:kitStatus "authoring" .
 
 kit:gardenBed a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:market_garden_bed> ;
+    skos:exactMatch <did:q42:design:market_garden_bed> ;
     rdfs:label "Market garden bed"@en ;
     civics:kitStatus "authoring" .
 
 kit:poultry a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:poultry_house_and_run> ;
+    skos:exactMatch <did:q42:design:poultry_house_and_run> ;
     rdfs:label "Poultry house and run"@en ;
     civics:kitStatus "authoring" .
 
 kit:connectNode a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:project_connect_node> ;
+    skos:exactMatch <did:q42:design:project_connect_node> ;
     rdfs:label "Project Connect energy and internet node"@en ;
     dcat:landingPage <https://projectconnect.unicef.org/> ;
     civics:kitStatus "authoring" .
 
 kit:rainwaterTank a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:rainwater_tank_stand> ;
+    skos:exactMatch <did:q42:design:rainwater_tank_stand> ;
     rdfs:label "Rainwater tank stand"@en ;
     civics:kitStatus "authoring" .
 
 kit:citrusTree a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:citrus_tree> ;
+    skos:exactMatch <did:q42:design:citrus_tree> ;
     rdfs:label "Citrus tree"@en ;
     civics:kitStatus "authoring" .
 
 kit:tomatoTrellis a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:tomato_trellis_bed> ;
+    skos:exactMatch <did:q42:design:tomato_trellis_bed> ;
     rdfs:label "Tomato trellis bed"@en ;
     civics:kitStatus "authoring" .
 
 kit:compostBay a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:compost_bay> ;
+    skos:exactMatch <did:q42:design:compost_bay> ;
     rdfs:label "Compost bay"@en ;
     civics:kitStatus "authoring" .
 
 kit:livestockShelter a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:small_livestock_shelter> ;
+    skos:exactMatch <did:q42:design:small_livestock_shelter> ;
     rdfs:label "Small livestock shelter"@en ;
     civics:kitStatus "authoring" .
 
 kit:riverPontoon a made:CivicsFacility ;
-    owl:sameAs <did:q42:design:river_pontoon> ;
+    skos:exactMatch <did:q42:design:river_pontoon> ;
     rdfs:label "River pontoon"@en ;
     civics:kitStatus "authoring" .
 
@@ -374,18 +375,18 @@ kit:riverPontoon a made:CivicsFacility ;
 # Modules seat in bays, couple on the bay bus to neighbours, and the chassis end-wall
 # couples thermal / DC / AC / water to the next container. ---
 
-made:IsoSkidFormFactor a owl:Class ;
+made:IsoSkidFormFactor a rdfs:Class ;
     rdfs:subClassOf made:CivicsFacility ;
     rdfs:label "ISO skid form-factor"@en ;
     rdfs:comment "A 20ft container on skids used as a rack: six bays at 0.90 m pitch, ISO corner castings, forklift pockets. Plant modules seat in bays. The chassis end-wall couples to the next container."@en .
 
-made:SkidBayModule a owl:Class ;
+made:SkidBayModule a rdfs:Class ;
     rdfs:subClassOf made:CivicsFacility ;
     rdfs:label "Skid bay module"@en ;
     rdfs:comment "Plant that seats in one or two bays of an IsoSkidFormFactor. Couples to neighbour bays on the bay bus. Not a sealed single-purpose container."@en .
 
 kit:isoSkid20 a made:IsoSkidFormFactor ;
-    owl:sameAs <did:q42:design:skid_iso_20> ;
+    skos:exactMatch <did:q42:design:skid_iso_20> ;
     rdfs:label "ISO 20ft skid form-factor"@en ;
     civics:purpose "Rack envelope for bay modules. Drop-in, lift-out. End-wall thermal, DC, AC and water coupling to the next container."@en ;
     made:bayCount "6"^^xsd:integer ;
@@ -395,7 +396,7 @@ kit:isoSkid20 a made:IsoSkidFormFactor ;
     civics:kitStatus "authoring" .
 
 kit:skidModCompute a made:SkidBayModule ;
-    owl:sameAs <did:q42:design:skid_mod_compute> ;
+    skos:exactMatch <did:q42:design:skid_mod_compute> ;
     rdfs:label "Skid compute module"@en ;
     civics:purpose "Two-bay edge compute. Waste heat onto the bay thermal bus."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -404,7 +405,7 @@ kit:skidModCompute a made:SkidBayModule ;
     civics:kitStatus "authoring" .
 
 kit:skidModBattery a made:SkidBayModule ;
-    owl:sameAs <did:q42:design:skid_mod_battery> ;
+    skos:exactMatch <did:q42:design:skid_mod_battery> ;
     rdfs:label "Skid battery module"@en ;
     civics:purpose "Two-bay battery packs. DC and thermal couple to neighbour bays."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -413,7 +414,7 @@ kit:skidModBattery a made:SkidBayModule ;
     civics:kitStatus "authoring" .
 
 kit:skidModPowerHeat a made:SkidBayModule ;
-    owl:sameAs <did:q42:design:skid_mod_power_heat> ;
+    skos:exactMatch <did:q42:design:skid_mod_power_heat> ;
     rdfs:label "Skid power and heat module"@en ;
     civics:purpose "One-bay inverter and thermal buffer. Ties DC, AC and heat between neighbour modules and onward to the next container."@en ;
     made:baySpan "1"^^xsd:integer ;
@@ -421,7 +422,7 @@ kit:skidModPowerHeat a made:SkidBayModule ;
     civics:kitStatus "authoring" .
 
 kit:skidModPyrolysis a made:SkidBayModule ;
-    owl:sameAs <did:q42:design:skid_mod_pyrolysis> ;
+    skos:exactMatch <did:q42:design:skid_mod_pyrolysis> ;
     rdfs:label "Skid pyrolysis module"@en ;
     civics:purpose "Two-bay plastic-to-oil and heat. CAD of equipment, not a process recipe. Heat onto the bay thermal bus."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -430,7 +431,7 @@ kit:skidModPyrolysis a made:SkidBayModule ;
     civics:kitStatus "authoring" .
 
 kit:skidModWater a made:SkidBayModule ;
-    owl:sameAs <did:q42:design:skid_mod_water> ;
+    skos:exactMatch <did:q42:design:skid_mod_water> ;
     rdfs:label "Skid water-process module"@en ;
     civics:purpose "Two-bay filtration and UV. Takes heat from the bay thermal bus. Potable out."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -439,7 +440,7 @@ kit:skidModWater a made:SkidBayModule ;
     civics:kitStatus "authoring" .
 
 kit:skidModWash a made:SkidBayModule ;
-    owl:sameAs <did:q42:design:skid_mod_wash> ;
+    skos:exactMatch <did:q42:design:skid_mod_wash> ;
     rdfs:label "Skid wash cubicle"@en ;
     civics:purpose "One-bay shower and toilet. Hot water from the bay thermal bus."@en ;
     made:baySpan "1"^^xsd:integer ;
@@ -448,7 +449,7 @@ kit:skidModWash a made:SkidBayModule ;
     civics:kitStatus "authoring" .
 
 kit:isoSkid20Plant a made:IsoSkidFormFactor , made:ComposedPlant ;
-    owl:sameAs <did:q42:design:skid_iso_20_plant> ;
+    skos:exactMatch <did:q42:design:skid_iso_20_plant> ;
     rdfs:label "ISO 20ft skid plant"@en ;
     civics:purpose "Form-factor populated: compute, battery, power-heat and wash seated in bays. End-wall ready to couple the next container. Pyrolysis and water sit as bay modules in a second chassis."@en ;
     made:skidRole "composed_plant" ;
@@ -463,23 +464,23 @@ kit:isoSkid20Plant a made:IsoSkidFormFactor , made:ComposedPlant ;
 # soil; crop oil blended with pyrolysis oil; hydrogen from a ceramic furnace fed by a sand
 # battery; upgrade to synthetic diesel. CAD of plant, not a process recipe. ---
 
-made:OilCropStand a owl:Class ;
+made:OilCropStand a rdfs:Class ;
     rdfs:subClassOf made:CivicsFacility ;
     rdfs:label "Oil crop stand"@en ;
     rdfs:comment "Made-world stand of an oil-rich crop on poor or marginal soil. Seed feeds the skid oil press. Not a biosphere encyclopedia taxon record."@en .
 
-made:PhytoremediationBed a owl:Class ;
+made:PhytoremediationBed a rdfs:Class ;
     rdfs:subClassOf made:CivicsFacility ;
     rdfs:label "Phytoremediation bed"@en ;
     rdfs:comment "Bed for growing a crop that takes up contaminants (for example lead on mine-affected ground) and also yields oilseed."@en .
 
-made:SynDieselTrain a owl:Class ;
+made:SynDieselTrain a rdfs:Class ;
     rdfs:subClassOf made:SkidBayModule ;
     rdfs:label "Synthetic diesel train module"@en ;
     rdfs:comment "Bay module on the crop-oil plus pyrolysis-oil plus hydrogen path to synthetic diesel. CAD of equipment, not a process recipe."@en .
 
 kit:jatrophaStand a made:OilCropStand ;
-    owl:sameAs <did:q42:design:jatropha_stand> ;
+    skos:exactMatch <did:q42:design:jatropha_stand> ;
     rdfs:label "Jatropha stand"@en ;
     made:taxonLabel "Jatropha curcas" ;
     made:soilRole "poor_soil_oil_crop" ;
@@ -488,7 +489,7 @@ kit:jatrophaStand a made:OilCropStand ;
     civics:kitStatus "authoring" .
 
 kit:pongamiaTree a made:OilCropStand ;
-    owl:sameAs <did:q42:design:pongamia_tree> ;
+    skos:exactMatch <did:q42:design:pongamia_tree> ;
     rdfs:label "Pongamia tree"@en ;
     made:taxonLabel "Millettia pinnata" ;
     made:soilRole "poor_soil_oil_crop" ;
@@ -497,7 +498,7 @@ kit:pongamiaTree a made:OilCropStand ;
     civics:kitStatus "authoring" .
 
 kit:camelinaPlot a made:OilCropStand ;
-    owl:sameAs <did:q42:design:camelina_plot> ;
+    skos:exactMatch <did:q42:design:camelina_plot> ;
     rdfs:label "Camelina plot"@en ;
     made:taxonLabel "Camelina sativa" ;
     made:soilRole "poor_soil_oil_crop" ;
@@ -506,7 +507,7 @@ kit:camelinaPlot a made:OilCropStand ;
     civics:kitStatus "authoring" .
 
 kit:sunflowerPhyto a made:PhytoremediationBed ;
-    owl:sameAs <did:q42:design:sunflower_phytoremediation> ;
+    skos:exactMatch <did:q42:design:sunflower_phytoremediation> ;
     rdfs:label "Sunflower phytoremediation bed"@en ;
     made:taxonLabel "Helianthus annuus" ;
     made:soilRole "phytoremediation" ;
@@ -516,7 +517,7 @@ kit:sunflowerPhyto a made:PhytoremediationBed ;
     civics:kitStatus "authoring" .
 
 kit:skidModOilPress a made:SynDieselTrain ;
-    owl:sameAs <did:q42:design:skid_mod_oil_press> ;
+    skos:exactMatch <did:q42:design:skid_mod_oil_press> ;
     rdfs:label "Skid oil-press module"@en ;
     civics:purpose "Two-bay press. Oilseed in, crop oil onto the bay bus toward the blend tank."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -526,7 +527,7 @@ kit:skidModOilPress a made:SynDieselTrain ;
     civics:kitStatus "authoring" .
 
 kit:skidModOilBlend a made:SynDieselTrain ;
-    owl:sameAs <did:q42:design:skid_mod_oil_blend> ;
+    skos:exactMatch <did:q42:design:skid_mod_oil_blend> ;
     rdfs:label "Skid oil-blend module"@en ;
     civics:purpose "One-bay blend of crop oil and pyrolysis oil. CAD of tanks, not a mixing recipe."@en ;
     made:baySpan "1"^^xsd:integer ;
@@ -536,7 +537,7 @@ kit:skidModOilBlend a made:SynDieselTrain ;
     civics:kitStatus "authoring" .
 
 kit:skidModHydrotreat a made:SynDieselTrain ;
-    owl:sameAs <did:q42:design:skid_mod_hydrotreat> ;
+    skos:exactMatch <did:q42:design:skid_mod_hydrotreat> ;
     rdfs:label "Skid hydrotreat module"@en ;
     civics:purpose "Two-bay hydrogen upgrade of blend oil toward synthetic diesel. CAD of equipment, not a process recipe."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -546,7 +547,7 @@ kit:skidModHydrotreat a made:SynDieselTrain ;
     civics:kitStatus "authoring" .
 
 kit:skidModCeramicH2 a made:SynDieselTrain ;
-    owl:sameAs <did:q42:design:skid_mod_ceramic_h2> ;
+    skos:exactMatch <did:q42:design:skid_mod_ceramic_h2> ;
     rdfs:label "Skid ceramic-furnace hydrogen module"@en ;
     civics:purpose "Two-bay ceramic furnace. Heat from the sand battery and water in; hydrogen onto the bay bus. CAD of equipment, not a process recipe."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -557,7 +558,7 @@ kit:skidModCeramicH2 a made:SynDieselTrain ;
     civics:kitStatus "authoring" .
 
 kit:skidModSandBattery a made:SynDieselTrain ;
-    owl:sameAs <did:q42:design:skid_mod_sand_battery> ;
+    skos:exactMatch <did:q42:design:skid_mod_sand_battery> ;
     rdfs:label "Skid sand battery"@en ;
     civics:purpose "Two-bay sand thermal store. Raises and holds heat for the ceramic furnace. Couples on the thermal bay bus, including to pyrolysis heat from another container."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -568,7 +569,7 @@ kit:skidModSandBattery a made:SynDieselTrain ;
     civics:kitStatus "authoring" .
 
 kit:isoSkid20Synfuel a made:IsoSkidFormFactor , made:ComposedPlant ;
-    owl:sameAs <did:q42:design:skid_iso_20_synfuel> ;
+    skos:exactMatch <did:q42:design:skid_iso_20_synfuel> ;
     rdfs:label "ISO 20ft synthetic-diesel plant"@en ;
     civics:purpose "Form-factor populated: sand battery, ceramic hydrogen, hydrotreat. Blend oil in from a neighbour container (crop press plus pyrolysis). Synthetic diesel out. CAD of plant, not a process recipe."@en ;
     made:skidRole "composed_plant" ;
@@ -585,33 +586,33 @@ kit:isoSkid20Synfuel a made:IsoSkidFormFactor , made:ComposedPlant ;
 # worm farms; sewage to urea fertiliser; greywater through a reed bed into a
 # natural pool. CAD of plant, not process recipes. ---
 
-made:WormFarm a owl:Class ;
+made:WormFarm a rdfs:Class ;
     rdfs:subClassOf made:CivicsFacility ;
     rdfs:label "Worm farm"@en ;
     rdfs:comment "Stacked trays turning kitchen, garden and manure organics into vermicast and leachate for the beds."@en .
 
-made:NaturalPool a owl:Class ;
+made:NaturalPool a rdfs:Class ;
     rdfs:subClassOf made:CivicsFacility ;
     rdfs:label "Natural pool"@en ;
     rdfs:comment "Lined swimming basin with a planted regeneration zone. Part of the grounds water lifecycle with the reed bed and rainwater."@en .
 
-made:ReedBedWetland a owl:Class ;
+made:ReedBedWetland a rdfs:Class ;
     rdfs:subClassOf made:CivicsFacility ;
     rdfs:label "Reed-bed wetland"@en ;
     rdfs:comment "Gravel cells and reeds treating greywater and sewage liquor toward irrigation and the natural pool."@en .
 
-made:CropMaterialsTrain a owl:Class ;
+made:CropMaterialsTrain a rdfs:Class ;
     rdfs:subClassOf made:SkidBayModule ;
     rdfs:label "Crop-materials train module"@en ;
     rdfs:comment "Bay module turning crop residue, press cake and pyrolysis plastic into filament, bricks or biochar. CAD of equipment, not a process recipe."@en .
 
-made:FertilityTrain a owl:Class ;
+made:FertilityTrain a rdfs:Class ;
     rdfs:subClassOf made:SkidBayModule ;
     rdfs:label "Fertility train module"@en ;
     rdfs:comment "Bay module recovering fertiliser from sewage. CAD of tanks and column, not a process recipe."@en .
 
 kit:wormFarm a made:WormFarm ;
-    owl:sameAs <did:q42:design:worm_farm> ;
+    skos:exactMatch <did:q42:design:worm_farm> ;
     rdfs:label "Worm farm"@en ;
     made:pathway "fertility" ;
     made:product "vermicast" ;
@@ -620,7 +621,7 @@ kit:wormFarm a made:WormFarm ;
     civics:kitStatus "authoring" .
 
 kit:naturalPool a made:NaturalPool ;
-    owl:sameAs <did:q42:design:natural_pool> ;
+    skos:exactMatch <did:q42:design:natural_pool> ;
     rdfs:label "Natural pool"@en ;
     made:pathway "water_cycle" ;
     made:product "living_water" ;
@@ -628,7 +629,7 @@ kit:naturalPool a made:NaturalPool ;
     civics:kitStatus "authoring" .
 
 kit:reedBedWetland a made:ReedBedWetland ;
-    owl:sameAs <did:q42:design:reed_bed_wetland> ;
+    skos:exactMatch <did:q42:design:reed_bed_wetland> ;
     rdfs:label "Reed-bed wetland"@en ;
     made:pathway "water_cycle" ;
     made:product "treated_water" ;
@@ -637,7 +638,7 @@ kit:reedBedWetland a made:ReedBedWetland ;
     civics:kitStatus "authoring" .
 
 kit:skidModFilament a made:CropMaterialsTrain ;
-    owl:sameAs <did:q42:design:skid_mod_filament> ;
+    skos:exactMatch <did:q42:design:skid_mod_filament> ;
     rdfs:label "Skid filament extruder"@en ;
     civics:purpose "Two-bay extruder. Crop residue and pyrolysis plastic in, 3D-printing filament onto a spool. CAD of equipment, not a process recipe."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -649,7 +650,7 @@ kit:skidModFilament a made:CropMaterialsTrain ;
     civics:kitStatus "authoring" .
 
 kit:skidModBrickPress a made:CropMaterialsTrain ;
-    owl:sameAs <did:q42:design:skid_mod_brick_press> ;
+    skos:exactMatch <did:q42:design:skid_mod_brick_press> ;
     rdfs:label "Skid brick press"@en ;
     civics:purpose "Two-bay press. Crop stems, press cake and soil in, construction bricks out. CAD of equipment, not a mix recipe."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -661,7 +662,7 @@ kit:skidModBrickPress a made:CropMaterialsTrain ;
     civics:kitStatus "authoring" .
 
 kit:skidModUreaRecovery a made:FertilityTrain ;
-    owl:sameAs <did:q42:design:skid_mod_urea_recovery> ;
+    skos:exactMatch <did:q42:design:skid_mod_urea_recovery> ;
     rdfs:label "Skid sewage-urea recovery"@en ;
     civics:purpose "Two-bay recovery. Sewage from wash and ablution in, urea fertiliser out to the beds. CAD of tanks and column, not a process recipe."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -673,7 +674,7 @@ kit:skidModUreaRecovery a made:FertilityTrain ;
     civics:kitStatus "authoring" .
 
 kit:skidModBiochar a made:CropMaterialsTrain ;
-    owl:sameAs <did:q42:design:skid_mod_biochar> ;
+    skos:exactMatch <did:q42:design:skid_mod_biochar> ;
     rdfs:label "Skid biochar retort"@en ;
     civics:purpose "Two-bay retort. Woody crop residue in, biochar and heat out. Couples the thermal bay bus. CAD of equipment, not a process recipe."@en ;
     made:baySpan "2"^^xsd:integer ;
@@ -685,7 +686,7 @@ kit:skidModBiochar a made:CropMaterialsTrain ;
     civics:kitStatus "authoring" .
 
 kit:isoSkid20Materials a made:IsoSkidFormFactor , made:ComposedPlant ;
-    owl:sameAs <did:q42:design:skid_iso_20_materials> ;
+    skos:exactMatch <did:q42:design:skid_iso_20_materials> ;
     rdfs:label "ISO 20ft crop-materials plant"@en ;
     civics:purpose "Form-factor populated: biochar, brick press, filament extruder. Crop residue and press cake in from the oil-crop stands; pyrolysis plastic from a neighbour container. Filament, bricks and biochar out. CAD of plant, not a process recipe."@en ;
     made:skidRole "composed_plant" ;

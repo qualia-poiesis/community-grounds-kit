@@ -1,0 +1,39 @@
+@prefix charter: <https://ns.civics.au/charter/> .
+@prefix pc: <https://ns.civics.au/permissive-commons#> .
+@prefix poiesis: <https://ns.civics.au/poiesis/ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# Cooperative Community Grounds & Microgrid Hall Kit (community-grounds-kit) — 4-Profile Custodianship Charter
+# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0.
+# "civic" names a public institution of government; "civics" names people-led practice.
+
+<https://ns.civics.au/poiesis/entities/community-grounds-kit> a charter:CustodialArtefact ;
+    dct:title "Cooperative Community Grounds & Microgrid Hall Kit" ;
+    dct:creator "Timothy Charles Holborn" ;
+    dct:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    charter:humanReviewStatus "PENDING_HUMAN_REVIEW" ;
+    charter:hasProfile <https://ns.civics.au/poiesis/entities/community-grounds-kit#profile-natural-person> ,
+        <https://ns.civics.au/poiesis/entities/community-grounds-kit#profile-community-steward> ,
+        <https://ns.civics.au/poiesis/entities/community-grounds-kit#profile-public-institution> ,
+        <https://ns.civics.au/poiesis/entities/community-grounds-kit#profile-permissive-commons> .
+
+<https://ns.civics.au/poiesis/entities/community-grounds-kit#profile-natural-person> a charter:CustodianshipProfile ;
+    charter:profileIndex 1 ;
+    charter:holderClass charter:NaturalPerson ;
+    charter:protects charter:HumanDignity, charter:HumanAgency, charter:MoralRights, charter:Selfhood ;
+    charter:legalBasis "UDHR Article 27(2); ICESCR Article 15(1)(c)" .
+
+<https://ns.civics.au/poiesis/entities/community-grounds-kit#profile-community-steward> a charter:CustodianshipProfile ;
+    charter:profileIndex 2 ;
+    charter:holderClass charter:CommunitySteward ;
+    charter:protects charter:Custodianship, pc:PermissiveCommons .
+
+<https://ns.civics.au/poiesis/entities/community-grounds-kit#profile-public-institution> a charter:CustodianshipProfile ;
+    charter:profileIndex 3 ;
+    charter:holderClass charter:PublicInstitution ;
+    charter:civicVersusCivics "REQ-CIVICS-001" .
+
+<https://ns.civics.au/poiesis/entities/community-grounds-kit#profile-permissive-commons> a charter:CustodianshipProfile ;
+    charter:profileIndex 4 ;
+    charter:holderClass pc:PermissiveCommons ;
+    dct:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> .

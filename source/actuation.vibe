@@ -1,69 +1,45 @@
 import "vibe:0.1/math" as math;
 requires [capability("capability.invoke")];
 
-// community-grounds-kit runtime actuation (made_world / prop_structure)
-// Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+// community-grounds-kit modular multi-material civic landmark runtime script.
+let entity_iri = "https://ns.civics.au/poiesis/entities/community-grounds-kit";
+let structure = capability.invoke("qualia.architecture.evaluate_civic_landmark", {
+    entity_iri: entity_iri,
+    width_m: 11.22,
+    height_m: 4.70,
+    length_m: 8.10,
+    static_rigid: true
+});
 
-pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
-    if x < lo { return lo; }
-    if x > hi { return hi; }
-    return x;
+pure fn clamp(v: f64, lo: f64, hi: f64) -> f64 {
+    if v < lo { return lo; }
+    if v > hi { return hi; }
+    return v;
 }
 
-pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
+pure fn evaluate_daylight_glazing(solar_elev_deg: f64) {
+    let elev = clamp(solar_elev_deg, 0.0, 90.0);
+    let shade = math.sin(elev * 0.017453292519943295);
     return {
-        entity_iri: "https://qualia.poiesis.org/entities/community-grounds-kit",
-        domain: "made_world",
-        grounded_datum_y_m: terrain_y,
-        mechanism_state: "rest_alert",
-        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
-        non_violent: true
+        entity_iri: entity_iri,
+        louvre_angle_rad: 0.55 * shade,
+        night_foyer_warmth_01: 1.0 - clamp(elev / 20.0, 0.0, 1.0)
     };
 }
 
-pure fn on_tick(speed_ms: f64, time_s: f64, wind_ms: f64) {
-    let two_pi = 6.283185307179586;
-    let breath = 0.5 + 0.5 * math.sin(two_pi * 0.35 * time_s);
-    let sway = 0.04 * clamp(wind_ms, 0.0, 18.0) * math.sin(two_pi * 0.25 * time_s);
-    let gait = clamp(speed_ms / 1.5, 0.0, 1.0);
+pure fn evaluate_rainwater_harvest(rainfall_mm_hr: f64) {
+    let roof_area_m2 = 31.81;
     return {
-        morph_respiratory_or_service: breath,
-        morph_wind_or_suspension: sway,
-        clip_weight_rest: 1.0 - gait,
-        clip_weight_active: gait
+        entity_iri: entity_iri,
+        capture_l_hr: clamp(rainfall_mm_hr, 0.0, 150.0) * roof_area_m2 * 0.85,
+        ground_datum_y_m: 0.0
     };
 }
 
-pure fn on_trigger(trigger_id: f64, distance_m: f64) {
-    let proximity = if distance_m < 28.0 { 1.0 } else { 0.0 };
+pure fn describe_landmark_state(solar_elev_deg: f64, rainfall_mm_hr: f64) {
     return {
-        trigger_id: trigger_id,
-        proximity_wake: proximity,
-        yield_or_open: proximity,
-        non_violent: true
+        entity_iri: entity_iri,
+        daylight: evaluate_daylight_glazing(solar_elev_deg),
+        water: evaluate_rainwater_harvest(rainfall_mm_hr)
     };
 }
-
-pure fn on_macro(macro_id: f64, season_01: f64) {
-    return {
-        macro_id: macro_id,
-        season_01: clamp(season_01, 0.0, 1.0),
-        phenology_or_epoch_blend: clamp(season_01, 0.0, 1.0)
-    };
-}
-
-pure fn summarize_observation(satiety_or_load_01: f64, visitors: f64) {
-    return {
-        entity_iri: "https://qualia.poiesis.org/entities/community-grounds-kit",
-        asset_class: "prop_structure",
-        load_01: clamp(satiety_or_load_01, 0.0, 1.0),
-        visitor_count: visitors,
-        summary: "community-grounds-kit nominal; SKL2 rig, EONT triggers, and GTOP sockets addressable"
-    };
-}
-
-let sample_spawn = on_spawn(0.0, 2024.0);
-let sample_tick = on_tick(0.4, 1.2, 2.0);
-let sample_trigger = on_trigger(1.0, 12.0);
-let sample_macro = on_macro(1.0, 0.5);
-let sample_summary = summarize_observation(0.7, 1.0);

@@ -1,6 +1,6 @@
 # Asset Upgrade & Publication Audit — `community-grounds-kit`
 
-- **Local Path:** `C:\github\poiesis\community-grounds-kit`
+- **Local Path:** `<workspace>/poiesis\community-grounds-kit`
 - **Target GitHub Repository:** `https://github.com/qualia-poiesis/community-grounds-kit` (**NOT ON GITHUB**)
 - **Asset Family:** `community_grounds_civics_kit`
 - **Assigned Execution Batch:** **Wave 6b — Community Grounds Civics & Rural Infrastructure Kit**
@@ -31,7 +31,7 @@
 - **QUDT Physical Units:** `True` | **Human-Being Grounding (`selfhood.n3` / `agency.n3`):** `False` | **W3C Solid Exit Metadata:** `False`
 - **Google Colab High-RAM Ontology Burst Candidate (`synth colab`):** `True` *(strictly native QualiaDB/Synth runtime, `disallow_third_party_rdf_engines: true`)*
 
-### Recommended External Ontology Bindings (`C:\github\lod-cloud\lod-q42-ontology-index.jsonld`)
+### Recommended External Ontology Bindings (`<workspace>/lod-cloud\lod-q42-ontology-index.jsonld`)
 - **`enipedia`** (*Enipedia - Energy Industry Data*, tier `T1_DirectQ42Ready`, direct RDF/N3/SHACL, **Colab High-RAM Burst**)
 - **`artxscienceinternational-wikidata`** (*Wikidata entry for Art × Science International*, tier `T1_DirectQ42Ready`, direct RDF/N3/SHACL)
 - **`dbpedia`** (*DBpedia*, tier `T1_DirectQ42Ready`, migrate OWL -> SHACL+N3, **Colab High-RAM Burst**)
