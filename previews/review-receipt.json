@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 70976,
-    "path": "\\\\?\\C:\\github\\poiesis\\community-grounds-kit\\dist\\community-grounds-kit.10d",
+    "path": "community-grounds-kit/dist/community-grounds-kit.10d",
     "sha256": "7575cdc186a12cc1d47673a10a8118b54dca4d815abc6edf72e23393abed7dd2"
   },
   "textures": {
     "asset_key": "outputs/community-grounds-kit.10d",
     "auto_discovered": true,
-    "hmc_path": "\\\\?\\C:\\github\\poiesis\\community-grounds-kit\\dist\\community-grounds-kit.hmc",
+    "hmc_path": "community-grounds-kit/dist/community-grounds-kit.hmc",
     "hmc_sha256": "b0bdb5820d93edfcbdcd99a1c06a3374eda7dc3dfd9f0d4cf872896025d3fadc",
     "requested": 0,
     "resident": 0
